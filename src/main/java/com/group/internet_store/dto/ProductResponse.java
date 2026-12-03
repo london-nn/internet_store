@@ -8,6 +8,7 @@ import java.math.BigDecimal;
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor(access = AccessLevel.PRIVATE,force=true)
+@Builder
 public class ProductResponse {
     private final Long id;
     private final String name;

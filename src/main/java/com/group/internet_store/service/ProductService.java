@@ -52,19 +52,15 @@ public class ProductService {
     }
 
     public ProductResponse getProductById(long id) {
-        Optional<Product> product = productRepository.findById(id);
-        if (product.isEmpty()) {
-            throw new ProductNotFound("Product not found with id " + id);
-        }
-        return productMapper.productToProductResponse(product.get());
+        Product product = productRepository.findById(id)
+                .orElseThrow(() -> new ProductNotFound("Product not found with id " + id));
+        return productMapper.productToProductResponse(product);
     }
 
     public ProductResponse getProductByName(String name) {
-        Optional<Product> product = productRepository.findByName(name);
-        if (product.isEmpty()) {
-            throw new ProductNotFound("Product not found with name " + name);
-        }
-        return productMapper.productToProductResponse(product.get());
+        Product product = productRepository.findByName(name)
+                .orElseThrow(() -> new ProductNotFound("Product not found with name " + name));
+        return productMapper.productToProductResponse(product);
     }
 
     public void deleteProductById(long id) {
