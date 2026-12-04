@@ -5,6 +5,7 @@ import lombok.*;
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor(access = AccessLevel.PRIVATE,force=true)
+@Builder
 public class UserResponse {
     private Long id;
     private String username;
