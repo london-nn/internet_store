@@ -9,6 +9,7 @@ import java.util.List;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@Builder
 public class CartResponse {
     private Long id;
     private BigDecimal totalPrice;
