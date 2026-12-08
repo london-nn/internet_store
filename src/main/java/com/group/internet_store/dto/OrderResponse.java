@@ -3,15 +3,17 @@ package com.group.internet_store.dto;
 import lombok.*;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@Builder
 public class OrderResponse {
     private String id;
-    private String orderDate;
+    private LocalDateTime orderDate;
     private String orderStatus;
     private String orderAddress;
     private BigDecimal totalPrice;

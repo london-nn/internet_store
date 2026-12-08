@@ -39,7 +39,7 @@ public class OrderService {
         Cart cart = cartRepository.findByUserId(user.getId()).orElseThrow(() -> new CartNotFound("Cart not found"));
         List<CartItem> cartItems = cart.getCartItems();
         if(cartItems == null || cartItems.isEmpty()){
-            throw new CartNotFound("Cart not found");
+            throw new CartNotFound("Cart is empty");
         }
         Order order = new Order();
         order.setUser(user);
@@ -57,15 +57,10 @@ public class OrderService {
             orderItems.add(orderItem);
         }
         order.setOrderItems(orderItems);
-        if(order.getOrderItems() == null) {
-            order.setTotalPrice(BigDecimal.ZERO);
-        }
-        else {
             BigDecimal totalPrice = order.getOrderItems().stream()
                     .map(OrderItem::getSubTotal)
                     .reduce(BigDecimal.ZERO, BigDecimal::add);
             order.setTotalPrice(totalPrice);
-        }
         Order savedOrder = orderRepository.save(order);
         cart.getCartItems().clear();
         return orderMapper.orderToOrderResponse(savedOrder);
